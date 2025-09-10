@@ -330,6 +330,33 @@ npm run dev
    npm start
    ```
 
+### Railway Deployment
+
+1. **Create a New Railway Project**
+   - Go to [Railway.app](https://railway.app) and create a new project
+   - Connect your GitHub repository or deploy directly
+
+2. **Add PostgreSQL Database**
+   - In your Railway project, add a new PostgreSQL database service
+   - Railway will automatically provide a `DATABASE_URL` environment variable
+
+3. **Configure Environment Variables**
+   - Railway automatically provides `DATABASE_URL` for PostgreSQL
+   - Add the following environment variables in Railway dashboard:
+     - `JWT_SECRET` - Your secure JWT secret key
+     - `NODE_ENV` - Set to `production`
+     - `FRONTEND_URL` - Your frontend application URL (if applicable)
+
+4. **Deploy**
+   - Railway will automatically deploy your application
+   - The application will connect to the Railway-provided PostgreSQL database using the `DATABASE_URL`
+
+5. **Run Database Seeding (Optional)**
+   - If you need sample data, you can run the seed script:
+   ```bash
+   railway run node scripts/seed.js
+   ```
+
 ### Docker Deployment
 ```dockerfile
 FROM node:16-alpine

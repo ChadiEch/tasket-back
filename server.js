@@ -160,6 +160,18 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log('✅ Database connection established successfully.');
     
+    // Log which database is being used
+    const dialect = sequelize.getDialect();
+    console.log(`💾 Database dialect: ${dialect}`);
+    
+    // For PostgreSQL, log connection info (without sensitive data)
+    if (dialect === 'postgres') {
+      const config = sequelize.config;
+      console.log(`💾 PostgreSQL Host: ${config.host || 'from DATABASE_URL'}`);
+      console.log(`💾 PostgreSQL Port: ${config.port || 'from DATABASE_URL'}`);
+      console.log(`💾 PostgreSQL Database: ${config.database || 'from DATABASE_URL'}`);
+    }
+    
     // Sync database (don't force recreate to preserve seeded data)
     await sequelize.sync({ alter: process.env.NODE_ENV === 'development' });
     console.log('✅ Database synchronized successfully.');
@@ -169,11 +181,25 @@ const startServer = async () => {
       console.log(`🚀 Server running on port ${PORT}`);
       console.log(`📊 Environment: ${process.env.NODE_ENV}`);
       console.log(`🌐 Frontend URL: ${process.env.FRONTEND_URL}`);
-      console.log(`💾 Database: SQLite (development mode)`);
+      
+      // Show database info
+      if (dialect === 'sqlite') {
+        console.log(`💾 Database: SQLite (development mode)`);
+      } else if (dialect === 'postgres') {
+        console.log(`💾 Database: PostgreSQL`);
+      }
+      
       console.log(`🔌 WebSocket server enabled`);
     });
   } catch (error) {
-    console.error('❌ Unable to start server:', error);
+    console.error('❌ Unable to start server:', error.message);
+    console.error('❌ Error details:', {
+      code: error.original?.code,
+      errno: error.original?.errno,
+      syscall: error.original?.syscall,
+      address: error.original?.address,
+      port: error.original?.port
+    });
     process.exit(1);
   }
 };
