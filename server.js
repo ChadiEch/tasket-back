@@ -6,7 +6,7 @@ const rateLimit = require('express-rate-limit');
 const http = require('http');
 const path = require('path');
 const { Server } = require('socket.io');
-require('dotenv').config();
+require('dotenv').config({ path: '.env' });
 
 const { sequelize } = require('./models');
 const WebSocketService = require('./services/websocketService');
