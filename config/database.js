@@ -39,13 +39,12 @@ if (process.env.NODE_ENV === 'production') {
       }
     );
   } else {
-    // If no PostgreSQL configuration is provided, fall back to SQLite for simplicity
-    console.log('No PostgreSQL configuration found, using SQLite as fallback in production');
-    sequelize = new Sequelize({
-      dialect: 'sqlite',
-      storage: './database.sqlite',
-      logging: false
-    });
+    // For production environments like Railway, we should not fall back to SQLite
+    // as it causes compatibility issues. Instead, we should throw an error
+    // indicating that database configuration is required.
+    console.error('❌ No database configuration found in production environment!');
+    console.error('Please ensure DATABASE_URL or DB_NAME/DB_USER/DB_PASSWORD environment variables are set.');
+    process.exit(1);
   }
 } else if (process.env.DB_NAME && process.env.DB_USER && process.env.DB_PASSWORD) {
   // PostgreSQL configuration for development
@@ -68,7 +67,7 @@ if (process.env.NODE_ENV === 'production') {
     }
   );
 } else {
-  // SQLite fallback for development
+  // SQLite fallback for development only
   console.log('Using SQLite for development (fallback)');
   sequelize = new Sequelize({
     dialect: 'sqlite',

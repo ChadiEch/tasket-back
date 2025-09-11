@@ -108,6 +108,31 @@ A comprehensive Node.js backend API for the TaskFlow task management system buil
    npm start
    ```
 
+## ☁️ Deployment
+
+### Railway Deployment
+The application is configured for easy deployment to Railway:
+
+1. Create a new Railway project
+2. Connect your GitHub repository
+3. Railway will automatically provision a PostgreSQL database
+4. The application will automatically connect using the `DATABASE_URL` environment variable
+5. Set the following environment variables:
+   - `JWT_SECRET` - A cryptographically secure secret key
+   - `NODE_ENV` - Set to "production"
+   - `FRONTEND_URL` - Your frontend application URL
+
+Railway automatically provides the `DATABASE_URL` environment variable with the PostgreSQL connection string.
+
+### Environment Variables for Production
+```env
+# Railway will automatically provide DATABASE_URL
+# JWT Configuration (must be set manually)
+JWT_SECRET=your_super_secret_jwt_key_here
+NODE_ENV=production
+FRONTEND_URL=https://your-frontend-url.com
+```
+
 ## 🧪 Testing
 
 ### Run Tests
@@ -150,15 +175,6 @@ Tests use an in-memory SQLite database for fast, isolated testing:
 - Fast test execution
 - Parallel test support
 
-5. **Start Server**
-   ```bash
-   # Development mode
-   npm run dev
-   
-   # Production mode
-   npm start
-   ```
-
 ## 🔧 Environment Variables
 
 ```env
@@ -198,7 +214,7 @@ const io = new Server(server, {
 
 ### Authentication
 WebSocket connections require JWT authentication:
-```javascript
+```
 // Client-side authentication
 socket.emit('authenticate', jwtToken);
 
